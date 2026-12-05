@@ -33,7 +33,7 @@ Python 3.9 or newer, no dependencies.
 python3 -B app.py --open
 ```
 
-The interface opens at [127.0.0.1:8766](http://127.0.0.1:8766/). Paste a link and press **Enter** or click **Find**. Uncheck **Check public replay** to skip the replay request. Use **Ctrl+C** in the terminal to stop it.
+The interface opens at [127.0.0.1:8766](http://127.0.0.1:8766/). Paste a link and press **Enter** or click **Find**. Uncheck **Check public replay** to skip the replay request. Your last 8 battles stay under **Recent battles**, saved only in the browser's `localStorage`; click one to look it up again or **Clear** to erase them. Use **Ctrl+C** in the terminal to stop it.
 
 **From the terminal**
 
