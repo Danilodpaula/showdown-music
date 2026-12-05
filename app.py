@@ -13,10 +13,10 @@ from urllib.parse import parse_qs, urlsplit
 import showdown_music
 
 STATIC = Path(__file__).resolve().parent / "static"
-ASSETS = {"style.css", "app.js", "icon.svg"}
+ASSETS = {"style.css", "app.js"}
 CSP = (
     "default-src 'self'; media-src https://play.pokemonshowdown.com; "
-    "img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'self'"
+    "img-src https://play.pokemonshowdown.com; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'self'"
 )
 
 

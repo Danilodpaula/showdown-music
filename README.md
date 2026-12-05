@@ -1,4 +1,4 @@
-# ![](static/icon.svg) Showdown Music
+# <img src="https://play.pokemonshowdown.com/iconbeta.png" alt="" width="32" height="32"> Showdown Music
 
 Paste a Pokémon Showdown battle or replay link and find out which background music that battle plays, then listen to it right away.
 
