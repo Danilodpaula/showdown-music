@@ -1,3 +1,5 @@
+import { resolve } from "./music.js";
+
 const $ = (id) => document.getElementById(id);
 const form = $("form");
 const status = $("status");
@@ -84,10 +86,7 @@ form.addEventListener("submit", async (event) => {
   status.textContent = $("use-replay").checked ? "Checking the battle and its public replay…" : "Checking the battle…";
 
   try {
-    const query = new URLSearchParams({ link, replay: $("use-replay").checked ? "1" : "0" });
-    const response = await fetch("/api/music?" + query);
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Something went wrong.");
+    const data = await resolve(link, { useReplay: $("use-replay").checked });
 
     $("track").textContent = data.name;
     $("player").src = data.audio_url;

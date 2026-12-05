@@ -1,0 +1,122 @@
+{
+ "links": [
+  {
+   "input": "https://play.pokemonshowdown.com/battle-gen9randombattle-2653086262",
+   "number": "2653086262",
+   "replay_id": "gen9randombattle-2653086262",
+   "track": 8
+  },
+  {
+   "input": "https://play.pokemonshowdown.com/battle-gen9ou-123-abcdef/?x=1#top",
+   "number": "123",
+   "replay_id": "gen9ou-123",
+   "track": 4
+  },
+  {
+   "input": "battle-gen9ou-0042",
+   "number": "42",
+   "replay_id": "gen9ou-0042",
+   "track": 13
+  },
+  {
+   "input": "https://replay.pokemonshowdown.com/dawn-gen9vgc2025regg-278377",
+   "number": "278377",
+   "replay_id": "dawn-gen9vgc2025regg-278377",
+   "track": 8
+  },
+  {
+   "input": "https://replay.pokemonshowdown.com/gen9ou-99-secrettokenpw",
+   "number": "99",
+   "replay_id": "gen9ou-99-secrettokenpw",
+   "track": 10
+  },
+  {
+   "input": "https://replay.pokemonshowdown.com/gen9ou-99.log",
+   "number": "99",
+   "replay_id": "gen9ou-99",
+   "track": 10
+  },
+  {
+   "input": " 2653086262 ",
+   "number": "2653086262",
+   "replay_id": null,
+   "track": 8
+  },
+  {
+   "input": "15",
+   "number": "15",
+   "replay_id": null,
+   "track": 1
+  },
+  {
+   "input": "14",
+   "number": "14",
+   "replay_id": null,
+   "track": 15
+  },
+  {
+   "input": "123456789012345678901",
+   "number": "123456789012345678901",
+   "replay_id": null,
+   "track": 2
+  }
+ ],
+ "invalid": [
+  "",
+  "   ",
+  "https://play.pokemonshowdown.com/",
+  "battle-gen9ou",
+  "../../etc/passwd",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "replays": [
+  {
+   "name": "no exception",
+   "log": "|poke|p1|Pikachu, L50|\n|poke|p2|Ludicolo, L50|\n|teampreview|\n",
+   "override": null,
+   "dogars": false
+  },
+  {
+   "name": "tournament",
+   "log": "|rated|Smogon Premier League\n",
+   "override": -101,
+   "dogars": false
+  },
+  {
+   "name": "ludicolo beats tournament",
+   "log": "|rated|World Cup of Pokemon\n|poke|p2|Ludicolo, L50|\n|poke|p2|Ludicolo, L50|\n|teampreview|\n",
+   "override": -3,
+   "dogars": false
+  },
+  {
+   "name": "lombre dance",
+   "log": "|poke|p1|Lombre, L50|\n|poke|p1|Ludicolo, L50|\n|teampreview|\n",
+   "override": -2,
+   "dogars": false
+  },
+  {
+   "name": "first side wins",
+   "log": "|poke|p1|Lombre, L50|\n|poke|p1|Lombre, L50|\n|poke|p2|Ludicolo, L50|\n|poke|p2|Ludicolo, L50|\n|teampreview|\n",
+   "override": -2,
+   "dogars": false
+  },
+  {
+   "name": "preview required",
+   "log": "|poke|p1|Ludicolo, L50|\n|poke|p1|Ludicolo, L50|\n",
+   "override": null,
+   "dogars": false
+  },
+  {
+   "name": "dogars",
+   "log": "|switch|p1a: Dogars|Koffing, L83|100/100\n",
+   "override": null,
+   "dogars": true
+  },
+  {
+   "name": "not koffing",
+   "log": "|switch|p1a: Dogars|Weezing|100/100\n",
+   "override": null,
+   "dogars": false
+  }
+ ]
+}

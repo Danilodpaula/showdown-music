@@ -1,4 +1,3 @@
-import json
 import sys
 import threading
 import unittest
@@ -8,17 +7,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app  # noqa: E402
-import showdown_music as sm  # noqa: E402
-
-
-class FakeHandler(app.Handler):
-    resolve = staticmethod(lambda link, use_replay=True: sm.resolve(link, use_replay, fetch=lambda _: None))
 
 
 class Web(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), FakeHandler)
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.port = cls.server.server_address[1]
 
@@ -35,30 +29,23 @@ class Web(unittest.TestCase):
         conn.close()
         return response, body
 
-    def test_page_and_assets(self):
+    def test_page_and_files(self):
         response, body = self.get("/")
         self.assertEqual(response.status, 200)
         self.assertIn(b"Showdown Music", body)
-        self.assertIn("default-src 'self'", response.getheader("Content-Security-Policy"))
-        for name in app.ASSETS:
-            self.assertEqual(self.get("/assets/" + name)[0].status, 200)
+        self.assertIn("connect-src https://replay.pokemonshowdown.com", response.getheader("Content-Security-Policy"))
+        for path in ("/style.css", "/app.js", "/music.js"):
+            self.assertEqual(self.get(path)[0].status, 200, path)
+        self.assertTrue(self.get("/music.js")[0].getheader("Content-Type").startswith("text/javascript"))
 
-    def test_api(self):
-        response, body = self.get("/api/music?link=battle-gen9ou-16")
-        data = json.loads(body)
-        self.assertEqual(response.status, 200)
-        self.assertEqual(data["track"], 2)
-        self.assertEqual(data["replay"], "not publicly available")
+    def test_same_csp_as_cloudflare(self):
+        headers = (Path(app.STATIC) / "_headers").read_text()
+        self.assertIn(app.CSP, headers)
 
-    def test_api_error(self):
-        response, body = self.get("/api/music?link=nope")
-        self.assertEqual(response.status, 400)
-        self.assertIn("battle number", json.loads(body)["error"])
-
-    def test_blocks_foreign_host_and_traversal(self):
+    def test_blocks_foreign_host_and_other_files(self):
         self.assertEqual(self.get("/", host="evil.example")[0].status, 403)
-        self.assertEqual(self.get("/assets/../app.py")[0].status, 404)
-        self.assertEqual(self.get("/assets/index.html")[0].status, 404)
+        for path in ("/../app.py", "/_headers", "/index.html.bak", "/api/music"):
+            self.assertEqual(self.get(path)[0].status, 404, path)
 
 
 if __name__ == "__main__":

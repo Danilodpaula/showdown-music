@@ -1,34 +1,32 @@
 #!/usr/bin/env python3
-"""Local web interface for showdown_music. Python standard library only."""
+"""Serve the Showdown Music page locally. Python standard library only.
+
+The page runs the rule in the browser (static/music.js), so the same files deploy
+unchanged to Cloudflare. The CLI lives in showdown_music.py.
+"""
 import argparse
-import json
 import mimetypes
 import threading
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
-
-import showdown_music
+from urllib.parse import urlsplit
 
 STATIC = Path(__file__).resolve().parent / "static"
-ASSETS = {"style.css", "app.js"}
-CSP = (
-    "default-src 'self'; media-src https://play.pokemonshowdown.com; "
-    "img-src https://play.pokemonshowdown.com; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'self'"
-)
+FILES = {"/": "index.html", "/style.css": "style.css", "/app.js": "app.js", "/music.js": "music.js"}
+CSP = "default-src 'self'; connect-src https://replay.pokemonshowdown.com; media-src https://play.pokemonshowdown.com; img-src https://play.pokemonshowdown.com; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+mimetypes.add_type("text/javascript", ".js")
 
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "showdown-music"
-    resolve = staticmethod(showdown_music.resolve)
 
     def log_message(self, *args):
         pass
 
     def allowed_host(self):
-        # Rejects DNS-rebinding requests: only loopback names reach the API.
+        # Rejects DNS-rebinding requests: only loopback names are served.
         host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
         return host in {"127.0.0.1", "localhost", "::1"}
 
@@ -43,28 +41,16 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def send_json(self, status, payload):
-        self.send(status, json.dumps(payload, ensure_ascii=False).encode(), "application/json; charset=utf-8")
-
     def do_GET(self):
         if not self.allowed_host():
-            return self.send_json(HTTPStatus.FORBIDDEN, {"error": "Forbidden host."})
-        url = urlsplit(self.path)
-        if url.path == "/":
-            return self.send(HTTPStatus.OK, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-        if url.path.startswith("/assets/") and url.path[8:] in ASSETS:
-            name = url.path[8:]
-            kind = mimetypes.guess_type(name)[0] or "application/octet-stream"
-            return self.send(HTTPStatus.OK, (STATIC / name).read_bytes(), kind)
-        if url.path == "/api/music":
-            query = parse_qs(url.query)
-            link = query.get("link", [""])[0]
-            use_replay = query.get("replay", ["1"])[0] != "0"
-            try:
-                return self.send_json(HTTPStatus.OK, self.resolve(link, use_replay=use_replay))
-            except showdown_music.LinkError as error:
-                return self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
-        self.send_json(HTTPStatus.NOT_FOUND, {"error": "Not found."})
+            return self.send(HTTPStatus.FORBIDDEN, b"Forbidden host.", "text/plain; charset=utf-8")
+        name = FILES.get(urlsplit(self.path).path)
+        if not name:
+            return self.send(HTTPStatus.NOT_FOUND, b"Not found.", "text/plain; charset=utf-8")
+        kind = mimetypes.guess_type(name)[0] or "application/octet-stream"
+        if kind.startswith("text/"):
+            kind += "; charset=utf-8"
+        self.send(HTTPStatus.OK, (STATIC / name).read_bytes(), kind)
 
 
 def main(argv=None):

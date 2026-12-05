@@ -2,6 +2,8 @@
 
 Paste a Pokémon Showdown battle or replay link and find out which background music that battle plays, then listen to it right away.
 
+**[Open Showdown Music](https://showdown-music.dsdp-eng22.workers.dev)**
+
 ![Showdown Music](docs/screenshot.jpg)
 
 ## How it works
@@ -25,7 +27,7 @@ Team preview is checked after tournaments, so a Ludicolo team overrides the tour
 
 Accepted input: battle links (including private ones with a token), replay links (including server-prefixed and `…pw` private replays), room IDs like `battle-gen9ou-123` or just the number.
 
-## Run it
+## Run it locally
 
 Python 3.9 or newer, no dependencies.
 
@@ -53,15 +55,21 @@ Add `--json` for machine-readable output or `--no-replay` to skip the replay che
 
 ## Security
 
-The server listens only on `127.0.0.1`, rejects requests whose `Host` is not a loopback name (DNS rebinding), serves a fixed allowlist of static files and sends a strict Content-Security-Policy. Replay IDs are validated before any request, and logs are capped at 4 MB. Audio streams directly from Showdown's own server; this project does not host any music.
+The page is fully static: the rule runs in the browser, which reads public replay logs straight from Showdown (they allow cross-origin reads). The same strict Content-Security-Policy is sent locally and on Cloudflare, allowing only Showdown's replay, audio and image hosts. The local server listens only on `127.0.0.1`, rejects requests whose `Host` is not a loopback name (DNS rebinding) and serves a fixed allowlist of files. Replay IDs are validated before any request, and logs are capped at 4 MB. Audio streams directly from Showdown's own server; this project does not host any music.
 
 ## Development
 
-[showdown_music.py](showdown_music.py) holds the rule, the link parser, the replay checks and the CLI. [app.py](app.py) serves the page and the `/api/music` endpoint. The interface is in [static/](static/) and the tests in [tests/](tests/).
+[showdown_music.py](showdown_music.py) holds the rule and the CLI, and [static/music.js](static/music.js) is its browser port. Both are checked against the same cases in [tests/cases.json](tests/cases.json), so the terminal and the page always agree. [app.py](app.py) serves [static/](static/) locally.
 
 ```sh
 python3 -B -m unittest discover -s tests
-node --check static/app.js
+node --test tests/music.test.mjs
+```
+
+The site is deployed as a Cloudflare Worker with static assets ([wrangler.jsonc](wrangler.jsonc)), and security headers come from [static/_headers](static/_headers).
+
+```sh
+npx wrangler deploy
 ```
 
 Not affiliated with Pokémon Showdown, Smogon, Nintendo or The Pokémon Company.
